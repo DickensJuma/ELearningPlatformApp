@@ -1,11 +1,16 @@
-const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
+const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
+const exclusionList = require('metro-config/src/defaults/exclusionList');
 
-/**
- * Metro configuration
- * https://reactnative.dev/docs/metro
- *
- * @type {import('metro-config').MetroConfig}
- */
-const config = {};
+// Base Metro configuration
+const defaultConfig = getDefaultConfig(__dirname);
 
-module.exports = mergeConfig(getDefaultConfig(__dirname), config);
+// Custom Metro configuration
+const customConfig = {
+  resolver: {
+    blacklistRE: exclusionList([/node_modules\/.*/]),
+  },
+  watchFolders: ['./src'], // Adjust this based on your project structure
+};
+
+// Merging default and custom configurations
+module.exports = mergeConfig(defaultConfig, customConfig);

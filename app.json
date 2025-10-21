@@ -1,4 +1,35 @@
 {
-  "name": "ELearningPlatformApp",
-  "displayName": "ELearningPlatformApp"
+  "expo": {
+    "name": "ELearningPlatformApp",
+    "slug": "ELearningPlatformApp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.png",
+    "userInterfaceStyle": "light",
+    "typescript.compiler.installed": true,
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "favicon": "./assets/logo.png"
+    },
+    "plugins": [
+      "expo-font",
+      "react-native-reanimated/plugin"
+    ]
+  }
 }
